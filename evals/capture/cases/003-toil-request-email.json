@@ -1,0 +1,10 @@
+{
+  "id": "003",
+  "description": "Email request that is manual toil worth automating. Synthetic.",
+  "input": "Subject: Cert renewal reminder\n\nHi team, could someone check the ticketing service certificates again this Monday? We do it by hand every week and missed it twice this quarter. Ideally this would just run on a schedule and alert us. Thanks, Ola",
+  "expected": {
+    "items": [
+      {"type": "story", "service": "Ticketing", "tags": ["automation", "toil"], "title_keywords": ["certificate", "check"], "source_kind": "email"}
+    ]
+  }
+}

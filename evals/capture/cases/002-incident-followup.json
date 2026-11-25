@@ -1,0 +1,10 @@
+{
+  "id": "002",
+  "description": "Incident follow-up from INC text. Synthetic.",
+  "input": "INC0123456 (P2, resolved): PNR search returned stale booking status for 40 minutes after cache node pnr-cache-3 failed. Mitigated by a manual cache flush. Follow-up: failover must invalidate the affected cache entries.",
+  "expected": {
+    "items": [
+      {"type": "defect", "service": "PNR Search", "tags": ["incident-followup"], "title_keywords": ["stale", "cache"], "source_kind": "incident"}
+    ]
+  }
+}

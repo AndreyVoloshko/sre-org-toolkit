@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{SRE}} worklog add --source claude-code",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

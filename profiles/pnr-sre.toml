@@ -1,0 +1,135 @@
+# Team profile for PNR SRE: the only place with concrete Rally names and rules.
+#
+# Values in <angle brackets> are placeholders. Commands refuse to run against Rally until the
+# ones they need are filled in. After you set up the Rally project, workflow and key FEAs/TFs:
+#   1. sre discover            → lists your workspace's ID prefixes, state values, tags and
+#                                 open portfolio items (FEAs, TFs) with their IDs
+#   2. fill in this file
+#   3. sre doctor              → checks every setting against Rally
+# Skills read this file through `sre profile --json`; nothing here is copied into prompts.
+
+team = "pnr-sre"
+tracker = "rally"                 # rally (jira comes after the MVP)
+language = "en"                   # language work items are written in
+
+# The ~15 PNR business services. Every new item must name one of them.
+services = ["<business service 1>", "<business service 2>"]
+
+# Work-type tags. They must already exist in Rally: the toolkit never creates tags.
+tags = ["toil", "oncall", "incident-followup", "automation", "reliability", "request"]
+
+# Fields every new item must have (title, type, service, context, done_criteria, source, owner).
+required_fields = ["title", "type", "service", "context", "done_criteria", "source"]
+
+[rally]
+base_url = "https://rally1.rallydev.com/slm/webservice/v2.0"
+workspace = "<Sabre workspace name or ObjectID>"
+project = "<PNR SRE project name or ObjectID>"
+project_scope_down = false        # true also searches child projects
+
+# FormattedID prefix → WSAPI type path. `sre discover` prints your workspace's real prefixes;
+# FEA and TF below are assumptions to confirm.
+[rally.types]
+US = "HierarchicalRequirement"
+DE = "Defect"
+TA = "Task"
+FEA = "PortfolioItem/Feature"
+TF = "PortfolioItem/TeamFeature"
+
+# How a business service is marked on an item.
+#   tag   — a tag named tag_prefix + service (the tag must exist in Rally)
+#   field — a custom field, e.g. field = "c_BusinessService"
+#   none  — not recorded in Rally
+[rally.service]
+mode = "tag"
+field = ""
+tag_prefix = ""
+
+[rally.fields]
+# A custom acceptance-criteria field, e.g. "c_AcceptanceCriteria". Empty → criteria go into
+# the Description as a "Done when" list.
+done_criteria = ""
+
+# How `link the PR` is recorded: "connection" creates a Rally PullRequest object,
+# "discussion" posts the link to the item's Discussion. Field names are checked by `sre doctor`.
+[rally.pull_request]
+mode = "connection"
+artifact = "Artifact"
+url = "Url"
+name = "Name"
+external_id = "ExternalId"
+external_formatted_id = "ExternalFormattedId"
+
+# Constant values for fields your workspace makes required. `sre doctor` lists required
+# fields this profile does not cover. Example:
+# [rally.defaults.defect]
+# Severity = "Minor Problem"
+
+# Workflow states, in order. `done` states count as finished (excluded from "my open work").
+[states.story]
+field = "ScheduleState"
+values = ["Defined", "In-Progress", "Completed", "Accepted"]
+done = ["Completed", "Accepted"]
+
+[states.defect]
+field = "ScheduleState"
+values = ["Defined", "In-Progress", "Completed", "Accepted"]
+done = ["Completed", "Accepted"]
+
+[states.task]
+field = "State"
+values = ["Defined", "In-Progress", "Completed"]
+done = ["Completed"]
+
+# Words people use → the state they mean.
+[state_aliases]
+todo = "Defined"
+new = "Defined"
+start = "In-Progress"
+started = "In-Progress"
+"in progress" = "In-Progress"
+wip = "In-Progress"
+done = "Completed"
+complete = "Completed"
+finished = "Completed"
+accepted = "Accepted"
+
+# Key parents (FEAs/TFs). New stories without an explicit parent go to the first parent whose
+# use_for matches one of their tags or their service ("*" matches every story). In Rally only
+# the lowest portfolio level can own stories: list those items here.
+[[parents]]
+id = "<TF id for toil and manual ops>"
+title = "Toil and manual operations"
+use_for = ["toil", "request"]
+
+[[parents]]
+id = "<TF id for incident follow-ups>"
+title = "Incident follow-ups"
+use_for = ["incident-followup"]
+
+[conventions]
+branch = "{id}-{slug}"            # suggested branch name after create
+pr_title = "{id}: {title}"
+
+[limits]
+max_items_per_plan = 10
+plan_ttl_minutes = 15
+retention_days = 14               # plans and session log kept locally this long
+
+[github]
+host = "github.com"               # or your GitHub Enterprise Server host
+org = ""                          # limit `sre activity` PR search to one org; empty = all
+
+[servicenow]
+enabled = false                   # true once your account can reach the Table API
+instance = "<https://sabre.service-now.com>"
+assignment_group = "PNR SRE"
+auth = "basic"                    # basic (user + password) | apikey (x-sn-apikey)
+
+[redaction]
+redact_reads = true               # also redact Rally/ServiceNow text before the agent sees it
+allow = []                        # extra regexes that must never be redacted
+# extra = [["employee-id", "\\bE\\d{6}\\b"]]   # extra patterns agreed with security
+
+[safety]
+apply_dialog = false              # true: `sre apply` also asks in a native macOS dialog

@@ -1,0 +1,94 @@
+# Fully configured profile used by the tests. Values are fictional.
+team = "pnr-sre"
+tracker = "rally"
+language = "en"
+services = ["PNR Sync", "PNR Search", "Ticketing"]
+tags = ["toil", "oncall", "incident-followup", "automation", "reliability", "request"]
+required_fields = ["title", "type", "service", "context", "done_criteria", "source"]
+
+[rally]
+base_url = "https://rally1.rallydev.com/slm/webservice/v2.0"
+workspace = "Sabre Test"
+project = "PNR SRE"
+project_scope_down = false
+
+[rally.types]
+US = "HierarchicalRequirement"
+DE = "Defect"
+TA = "Task"
+FEA = "PortfolioItem/Feature"
+TF = "PortfolioItem/TeamFeature"
+
+[rally.service]
+mode = "tag"
+field = ""
+tag_prefix = ""
+
+[rally.fields]
+done_criteria = ""
+
+[rally.pull_request]
+mode = "connection"
+
+[rally.defaults.defect]
+Severity = "Minor Problem"
+
+[states.story]
+field = "ScheduleState"
+values = ["Defined", "In-Progress", "Completed", "Accepted"]
+done = ["Completed", "Accepted"]
+
+[states.defect]
+field = "ScheduleState"
+values = ["Defined", "In-Progress", "Completed", "Accepted"]
+done = ["Completed", "Accepted"]
+
+[states.task]
+field = "State"
+values = ["Defined", "In-Progress", "Completed"]
+done = ["Completed"]
+
+[state_aliases]
+todo = "Defined"
+start = "In-Progress"
+"in progress" = "In-Progress"
+wip = "In-Progress"
+done = "Completed"
+complete = "Completed"
+accepted = "Accepted"
+
+[[parents]]
+id = "TF101"
+title = "Toil and manual operations"
+use_for = ["toil", "request"]
+
+[[parents]]
+id = "TF102"
+title = "Incident follow-ups"
+use_for = ["incident-followup"]
+
+[conventions]
+branch = "{id}-{slug}"
+pr_title = "{id}: {title}"
+
+[limits]
+max_items_per_plan = 10
+plan_ttl_minutes = 15
+retention_days = 14
+
+[github]
+host = "github.com"
+org = ""
+
+[servicenow]
+enabled = true
+instance = "https://example.service-now.com"
+assignment_group = "PNR SRE"
+auth = "basic"
+
+[redaction]
+redact_reads = true
+allow = []
+
+[safety]
+apply_dialog = false

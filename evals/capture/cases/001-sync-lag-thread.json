@@ -1,0 +1,11 @@
+{
+  "id": "001",
+  "description": "Teams thread: an alerting gap and a stale runbook. Synthetic — replace with anonymized real threads.",
+  "input": "Marta: PNR sync lagged 20 min last night and nobody got paged.\nTom: We should alert on queue lag, 5 min threshold? I can take it.\nMarta: Also the restart runbook still points at the old cluster, someone should fix that.\nTom: I'll do the alert this sprint.",
+  "expected": {
+    "items": [
+      {"type": "story", "service": "PNR Sync", "tags": ["reliability"], "title_keywords": ["alert", "lag"], "source_kind": "thread"},
+      {"type": "story", "service": "PNR Sync", "tags": ["toil"], "title_keywords": ["runbook", "cluster"], "source_kind": "thread"}
+    ]
+  }
+}

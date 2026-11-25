@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionEnd": [
+      {
+        "type": "command",
+        "bash": "{{SRE}} worklog add --source copilot-cli",
+        "powershell": "{{SRE_PS}} worklog add --source copilot-cli",
+        "timeoutSec": 15
+      }
+    ]
+  }
+}
