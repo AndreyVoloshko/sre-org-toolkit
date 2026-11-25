@@ -128,14 +128,15 @@ Three layers: skills decide what to do; the `sre` CLI checks and executes; adapt
 
 The two confirmations do not duplicate each other: “yes” in the chat is a decision about content; the client’s permission prompt is a technical guarantee that the agent cannot run `apply` on its own. On disk, the layers look like this:
 
-```text
-Copilot / Claude Code
-  └─ skill (SKILL.md) ── calls ──▶ python3 tools/sre.py <command>
-                                   ├─ plans + redact + audit   (~/.sre-toolkit)
-                                   └─ adapters
-                                        ├─ rally.py       → Rally WSAPI (RO / RW key)
-                                        ├─ servicenow.py  → Table API, read-only
-                                        └─ gh / git       → PRs, commits, documentation
+```mermaid
+flowchart TD
+    client["Copilot / Claude Code"] --> skill["skill (SKILL.md)"]
+    skill -->|calls| cli["python3 tools/sre.py ‹command›"]
+    cli --> local[("plans + redact + audit<br/>~/.sre-toolkit")]
+    cli --> adapters["adapters"]
+    adapters --> rally["rally.py"] --> wsapi[("Rally WSAPI<br/>RO / RW key")]
+    adapters --> snow["servicenow.py"] --> table[("Table API<br/>read-only")]
+    adapters --> gh["gh / git"] --> github[("PRs, commits,<br/>documentation")]
 ```
 
 ## The `sre` CLI

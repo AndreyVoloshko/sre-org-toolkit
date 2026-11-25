@@ -10,10 +10,15 @@ stored, team setup and development.
 
 ## How it works
 
-```text
-you ─▶ Copilot or Claude Code ─▶ skills + work-tracker agent ─▶ sre (tools/sre.py) ─▶ Rally
-                                                                  │  reads only: git, gh, ServiceNow
-                                                                  └─ keys: OS keychain · plans and logs: ~/.sre-toolkit
+```mermaid
+flowchart LR
+    you(["You"]) --> client["Copilot or Claude Code"]
+    client --> skills["Skills and the<br/>work-tracker agent"]
+    skills --> sre["sre<br/>(tools/sre.py)"]
+    sre -->|"reads, and writes after approval"| rally[("Rally")]
+    sre -.->|"reads only"| other["git · gh · ServiceNow"]
+    sre --- keys[("OS keychain<br/>API keys")]
+    sre --- home[("~/.sre-toolkit<br/>plans and logs")]
 ```
 
 - **Four skills** tell the agent how to capture work, log progress, write a standup and run the end-of-day sweep. The
